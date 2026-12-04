@@ -9,19 +9,25 @@ Sometimes you find yourself in a place that has many networks, but none of them 
 Well, no more!
 
 # Usage
-Wi-Bye lets you set all the networks in your area, with their password. Once all set, the app scans and connects to any networks, as long as you are still not online. You just need to set the credentials and click the scan button on the right top.
+Save the networks around you (or double-click one under **Nearby**), order them by priority, and press **Start auto-connect**.
+While you're offline, Wi-Bye tries your saved networks that are in range, top to bottom, until you're back online.
+
+Keyboard: `Ctrl+N` add · `Enter` edit · `Del` remove · `Alt+↑/↓` priority · `Ctrl+Space` start/stop · `F5` rescan.
+
+Passwords are stored in Windows Credential Manager, never in plain text. Networks from Wi-Bye 1.x (`networks.json`) are offered for import on first launch.
 
 # Requirements
-Windows only.
-Python 3.12+
+Windows 10/11, Python 3.11+
 
 # Installation
 1. Clone the repo.
-2. ``python -m venv venv``
-3. Run venv\Scripts\activate.bat file.
-4. ``pip install -r requirements.txt``
-5. ``python src/main.py``
+2. `python -m venv .venv` and `.venv\Scripts\activate`
+3. `pip install -e .[dev]`
+4. `python -m wibye`
 
+Run the tests with `pytest`. Build a standalone exe with
+`python -m PyInstaller main.spec --noconfirm` (needs the dev extras: `pip install -e .[dev]`).
+The result, `dist\WiBye.exe`, has no console window and shows Wi-Bye's icon on the file and in the taskbar.
 
 ## Screenshots
 
@@ -31,5 +37,5 @@ Python 3.12+
 
 ## Logo
 
-![Logo](./assets/wi_bye.png)
+![Logo](./assets/app_icon.png)
 
